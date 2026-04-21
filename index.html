@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>體力計算機</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { margin: 5px; width: 80px; }
+        button { margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>體力計算機</h2>
+
+酒: <input type="number" id="alcohol" value="0"><br>
+消食: <input type="number" id="digestion" value="0"><br>
+胃藥: <input type="number" id="medicine" value="0"><br>
+大餐: <input type="number" id="feast" value="0"><br>
+目前體力: <input type="number" id="stamina" value="0"><br>
+飽食度: <input type="number" id="fullness" value="100"><br>
+
+<button onclick="calculate()">計算</button>
+
+<h3 id="result">結果：0</h3>
+
+<script>
+function calculate() {
+    let alcohol = parseFloat(document.getElementById("alcohol").value) || 0;
+    let digestion = parseFloat(document.getElementById("digestion").value) || 0;
+    let medicine = parseFloat(document.getElementById("medicine").value) || 0;
+    let feast = parseFloat(document.getElementById("feast").value) || 0;
+    let stamina = parseFloat(document.getElementById("stamina").value) || 0;
+    let fullness = parseFloat(document.getElementById("fullness").value) || 0;
+
+    // (100 - 飽食度) / 5 向上取整
+    let extra = Math.ceil((100 - fullness) / 5);
+
+    // 若為負數設為 0
+    if (extra < 0) {
+        extra = 0;
+    }
+
+    let result = alcohol * 8.4
+        + digestion * 34
+        + medicine * 102
+        + feast * 150
+        + stamina
+        + extra * 17;
+
+    document.getElementById("result").innerText = "結果：" + result.toFixed(2);
+}
+</script>
+
+</body>
+</html>
